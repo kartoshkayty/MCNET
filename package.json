@@ -1,0 +1,17 @@
+{
+  "name": "mcnet",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "kartoshka",
+  "license": "ISC",
+  "dependencies": {
+    "cli-color": "^2.0.4",
+    "date-fns": "^3.3.1",
+    "discord.js": "^14.14.1",
+    "mongoose": "^8.2.1"
+  }
+}

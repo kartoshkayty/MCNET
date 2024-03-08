@@ -1,0 +1,15 @@
+{
+    "token": "MTIwMjk0MzkyMDcyODk2OTIxNg.GXjak_.a5pg5GhUxK-LpDOR38ks86nvGKuAOAClIZoePM",
+
+    "slashCommands": {
+        "clientId": "1202943920728969216",
+        "guildId": "1202938978370584586"
+    },
+
+    "messages": {
+        "info": {
+            "messageId": "1215666157965811743",
+            "channelId": "1215306654174937098"
+        }
+    }
+}
