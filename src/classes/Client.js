@@ -1,10 +1,9 @@
-const {
-  Client: client,
-  GatewayIntentBits,
-  Collection,
-  Events,
-} = require("discord.js");
+const { Client: client, GatewayIntentBits, Collection } = require("discord.js");
 const { format } = require("date-fns");
+
+const {
+  database: { dbname, user, pass, host, port },
+} = require("../configs/config.json");
 
 const Command = require("./Command");
 
@@ -13,6 +12,8 @@ const path = require("node:path");
 
 const cliColor = require("cli-color");
 const Event = require("./Event");
+
+const mongoose = require("mongoose");
 
 class Client extends client {
   constructor() {
@@ -65,6 +66,7 @@ class Client extends client {
   async run(token) {
     this.loadCommands();
     this.loadEvents();
+    this.dbConnect();
 
     this.login(token);
   }
@@ -99,6 +101,17 @@ class Client extends client {
   }
 
   /**
+   * @private
+   */
+  dbConnect() {
+    mongoose.connect(`mongodb://${user}:${pass}@${host}:${port}/${dbname}`);
+
+    mongoose.connection.on("connected", () => {
+      console.log(`${this.col.green("[УСПЕШНО]")} База данных подключена!`);
+    });
+  }
+
+  /**
    *
    *
    * loaders
@@ -109,7 +122,7 @@ class Client extends client {
   /**
    * @private
    */
-  async loadCommands() {
+  loadCommands() {
     const commandPath = path.join(__dirname, "..", "commands");
     const commandFolders = this.getAllFiles(commandPath, true);
 
@@ -150,7 +163,7 @@ class Client extends client {
   /**
    * @private
    */
-  async loadEvents() {
+  loadEvents() {
     const eventPath = path.join(__dirname, "..", "events");
     const eventFolders = this.getAllFiles(eventPath, true);
 

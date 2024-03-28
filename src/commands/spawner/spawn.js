@@ -4,6 +4,9 @@ const {
   ActionRowBuilder,
   StringSelectMenuBuilder,
   StringSelectMenuOptionBuilder,
+  ButtonBuilder,
+  ButtonStyle,
+  PermissionsBitField,
 } = require("discord.js");
 const Command = require("../../classes/Command");
 
@@ -16,56 +19,43 @@ module.exports = new Command({
         .setName("сообщение")
         .setRequired(true)
         .setDescription("Укажите сообщение")
-        .setChoices({
-          name: "info_msg",
-          value: "info_msg",
-        })
-    ),
+        .setChoices(
+          {
+            name: "info_msg",
+            value: "info_msg",
+          },
+          {
+            name: "support_msg",
+            value: "support_msg",
+          }
+        )
+    )
+    .setDefaultMemberPermissions(PermissionsBitField.Flags.Administrator),
 
   execute: async (interaction) => {
     await interaction.deferReply({ ephemeral: true });
     const type = interaction.options.getString("сообщение");
 
     switch (type) {
-      case "info_msg":
+      case "info_msg": {
         const embed1 = new EmbedBuilder()
           .setImage(
-            "https://cdn.discordapp.com/attachments/638988859597914122/1215315140430532708/Group_746.png"
+            "https://cdn.discordapp.com/attachments/1215307354028113920/1222117966238187530/image_451.png"
           )
           .setColor("2b2d31");
         const embed2 = new EmbedBuilder()
           .setDescription(
-            "```fix\n👋 Привет!```\n> **Приветствую** @aboba на нашем **Discord сервере**! Для более приятного время провождения ознакомьтесь с информацией в данном каналом.\n\n```ansi\n[2;34m[1;34mMinecraft СНГ[0m[2;34m[0m — русскоязычное сообщество для поиска новых знакомств и создателей контента.```"
+            "```ansi\n👋 [2;36mПривет![0m```\n> **Приветствую** @aboba на нашем **Discord сервере**! Для более приятного время провождения ознакомьтесь с информацией в данном каналом.\n\n```ansi\n[2;36m[1;36mMinecraft СНГ[0m[2;36m[0m — русскоязычное сообщество для поиска новых знакомств и создателей контента.```"
           )
           .setFields(
             {
-              name: "` Участников `",
+              name: "` 👥 Участников `",
               value: "```aboba```",
               inline: true,
             },
             {
-              name: "` Голосовая активность `",
+              name: "` 🔊 Голосовая активность `",
               value: "```aboba```",
-              inline: true,
-            }
-          )
-          .setImage(
-            "https://media.discordapp.net/attachments/937328189859057674/944647455109156884/1.png"
-          )
-          .setColor("2b2d31");
-        const embed3 = new EmbedBuilder()
-          .setDescription("```fix\n⭐ Основатели проекта```")
-          .setFields(
-            {
-              name: "<:n3kt0:1215319651643297893> :flag_ua: Никита Nekto",
-              value:
-                "- [Discord](https://discordapp.com/users/490518336547848213/)\n- [Telegram](https://t.me/n3kt0off)\n- [NameMC](https://ru.namemc.com/profile/n3kt0.1)",
-              inline: true,
-            },
-            {
-              name: "<:kartoshka_yty:1215319679757852694> :flag_ru: Данил Kartoshka",
-              value:
-                "- [Discord](https://discordapp.com/users/715152381620387864/)\n- [Telegram](https://t.me/kartoshka_yty)\n- [GitHub](https://github.com/kartoshkayty)\n- [NameMC](https://ru.namemc.com/profile/kartoshka_tyt.1)",
               inline: true,
             }
           )
@@ -77,7 +67,7 @@ module.exports = new Command({
         const row = new ActionRowBuilder();
 
         const selectMenu = new StringSelectMenuBuilder()
-          .setCustomId("info_select-about-1")
+          .setCustomId("info_select-other-1")
           .setMaxValues(1)
           .setPlaceholder("👆 Выберите интересующий вас раздел...");
 
@@ -100,26 +90,56 @@ module.exports = new Command({
           )
           .setLabel("Стать частью команды")
           .setEmoji("<:Minecraft_JavaEdition:1202966097712906280>");
-        const option4 = new StringSelectMenuOptionBuilder()
-          .setValue("info_option-collaboration-1")
-          .setDescription(
-            "Информация как можно заключить сотрудничество с Minecraft СНГ."
-          )
-          .setLabel("Сотрудничество")
-          .setEmoji("<:Minecraft_TNT:1202970082939240519>");
 
-        selectMenu.addOptions(option1, option2, option3, option4);
+        selectMenu.addOptions(option1, option2, option3);
         row.addComponents(selectMenu);
 
         await interaction.channel.send({
-          embeds: [embed1, embed2, embed3],
+          embeds: [embed1, embed2],
           components: [row],
         });
-
-        await interaction.editReply({
-          content: `Вы успешно создали объект **${type}**!`,
-        });
         break;
+      }
+
+      case "support_msg": {
+        const embed1 = new EmbedBuilder()
+          .setColor("2b2d31")
+          .setImage(
+            "https://media.discordapp.net/attachments/1215307354028113920/1222139409550282782/image_457.png"
+          );
+        const embed2 = new EmbedBuilder()
+          .setColor("2b2d31")
+          .setDescription(
+            "```ansi\n🎧 Связь с [2;36mподдержкой[0m```\n> Возник **вопрос** по поводу функций сервера или какой-то участник неприемлемо себя ведет?\n> \n> Отправьте своё обращение в техническую поддержку и наша **модерация поможет** вам разобраться и ответить на все интересующие вас вопросы **в кротчайшие сроки**!"
+          )
+          .setImage(
+            "https://media.discordapp.net/attachments/937328189859057674/944647455109156884/1.png"
+          );
+
+        const row1 = new ActionRowBuilder();
+
+        const button1 = new ButtonBuilder()
+          .setCustomId("support_button-createAppeal-1")
+          .setStyle(ButtonStyle.Primary)
+          .setLabel("Написать")
+          .setEmoji("📨");
+        const button2 = new ButtonBuilder()
+          .setCustomId("support_button-createReport-1")
+          .setStyle(ButtonStyle.Danger)
+          .setLabel("Пожаловаться")
+          .setEmoji("📝");
+
+        row1.addComponents(button1, button2);
+
+        await interaction.channel.send({
+          embeds: [embed1, embed2],
+          components: [row1],
+        });
+      }
     }
+
+    await interaction.editReply({
+      content: `Вы успешно создали объект **${type}**!`,
+    });
   },
 });

@@ -35,24 +35,26 @@ module.exports = new Event({
       const members = await guild.members.fetch();
       const membersInVoice = members.filter((m) => m.voice.channel).size;
 
-      const embed = new EmbedBuilder(message.embeds[1]);
+      const embed2 = new EmbedBuilder(message.embeds[1]);
 
-      embed.setFields(
-        {
-          name: "` Участники `",
-          value: `\`\`\`json\n${guild.memberCount} пользователей\`\`\``,
-          inline: true,
-        },
-        {
-          name: "` Голосовая активность `",
-          value: `\`\`\`json\n${membersInVoice} человек\`\`\``,
-          inline: true,
-        }
-      );
+      embed2
+        .setFields(
+          {
+            name: "` 👥 Участников `",
+            value: `\`\`\`json\n${guild.memberCount} пользователей\`\`\``,
+            inline: true,
+          },
+          {
+            name: "` 🔊 Голосовая активность `",
+            value: `\`\`\`json\n${membersInVoice} человек\`\`\``,
+            inline: true,
+          }
+        )
+        .setTimestamp(new Date());
 
       await message.edit({
-        embeds: [message.embeds[0], embed, message.embeds[2]],
+        embeds: [message.embeds[0], embed2],
       });
-    }, 30_000);
+    }, 40_000);
   },
 });
