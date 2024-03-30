@@ -23,8 +23,6 @@ module.exports = new Event({
 
     switch (OCustomId) {
       case "info_option-serverRoles-1": {
-        console.log("1");
-
         const embed1 = new EmbedBuilder()
           .setColor("2b2d31")
           .setImage(
@@ -48,8 +46,6 @@ module.exports = new Event({
       }
 
       case "info_option-promotionChannel-1": {
-        console.log("2");
-
         const embed1 = new EmbedBuilder()
           .setColor("2b2d31")
           .setImage(

@@ -45,7 +45,7 @@ module.exports = new Command({
           .setColor("2b2d31");
         const embed2 = new EmbedBuilder()
           .setDescription(
-            "```ansi\n👋 [2;36mПривет![0m```\n> **Приветствую** @aboba на нашем **Discord сервере**! Для более приятного время провождения ознакомьтесь с информацией в данном каналом.\n\n```ansi\n[2;36m[1;36mMinecraft СНГ[0m[2;36m[0m — русскоязычное сообщество для поиска новых знакомств и создателей контента.```"
+            "```ansi\n👋 [2;36mПривет![0m```\n> **Приветствую** @aboba на нашем **Discord сервере**! Для более приятного время провождения ознакомьтесь с информацией в данном канале.\n\n```ansi\n[2;36m[1;36mMinecraft СНГ[0m[2;36m[0m — русскоязычное сообщество для поиска новых знакомств и создателей контента.```"
           )
           .setFields(
             {
@@ -119,12 +119,12 @@ module.exports = new Command({
         const row1 = new ActionRowBuilder();
 
         const button1 = new ButtonBuilder()
-          .setCustomId("support_button-createAppeal-1")
+          .setCustomId("appeal_button-create-1")
           .setStyle(ButtonStyle.Primary)
           .setLabel("Написать")
           .setEmoji("📨");
         const button2 = new ButtonBuilder()
-          .setCustomId("support_button-createReport-1")
+          .setCustomId("report_button-create-1")
           .setStyle(ButtonStyle.Danger)
           .setLabel("Пожаловаться")
           .setEmoji("📝");

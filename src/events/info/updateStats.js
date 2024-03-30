@@ -35,9 +35,7 @@ module.exports = new Event({
       const members = await guild.members.fetch();
       const membersInVoice = members.filter((m) => m.voice.channel).size;
 
-      const embed2 = new EmbedBuilder(message.embeds[1]);
-
-      embed2
+      const embed2 = new EmbedBuilder(message.embeds[1])
         .setFields(
           {
             name: "` 👥 Участников `",

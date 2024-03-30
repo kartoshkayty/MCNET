@@ -1,28 +1,23 @@
 {
-    "token": "MTIwMjk0MzkyMDcyODk2OTIxNg.GXjak_.a5pg5GhUxK-LpDOR38ks86nvGKuAOAClIZoePM",
+  "token": "MTIwMjk0MzkyMDcyODk2OTIxNg.GXjak_.a5pg5GhUxK-LpDOR38ks86nvGKuAOAClIZoePM",
 
-    "database": {
-        "dbname": "mcnet",
-        "user": "mcnetbot",
-        "pass": "k1m99edyGmVa",
-        "host": "192.168.0.30",
-        "port": "27017"
-    },
+  "database": {
+    "dbname": "mcnet",
+    "user": "mcnetbot",
+    "pass": "k1m99edyGmVa",
+    "host": "192.168.0.30",
+    "port": "27017"
+  },
 
-    "slashCommands": {
-        "clientId": "1202943920728969216",
-        "guildId": "1202938978370584586"
-    },
+  "slashCommands": {
+    "clientId": "1202943920728969216",
+    "guildId": "1202938978370584586"
+  },
 
-    "messages": {
-        "info": {
-            "messageId": "1222124584287866950",
-            "channelId": "1215306654174937098"
-        }
-    },
-
-    "channels": {
-        "floodChannel": "1202991582509269043",
-        "chatChannel": "1202938981524705315"
+  "messages": {
+    "info": {
+      "messageId": "1223582034824532091",
+      "channelId": "1215306654174937098"
     }
+  }
 }
