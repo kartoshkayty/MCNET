@@ -1,6 +1,19 @@
 {
   "token": "MTIwMjk0MzkyMDcyODk2OTIxNg.GXjak_.a5pg5GhUxK-LpDOR38ks86nvGKuAOAClIZoePM",
 
+  "web": {
+    "webPort": 80,
+    "webLink": "https://ne-naebalovo.fun/",
+
+    "discordLink": "https://discord.gg/NXbBDzgmvN",
+
+    "oauth": {
+      "clientId": "1202943920728969216",
+      "clientSecret": "OVMifxCVo-9s60hYMjXyM8o--DDpxNhf",
+      "redirectUri": "https://tochno.ne-naebalovo.fun/auth/login"
+    }
+  },
+
   "database": {
     "dbname": "mcnet",
     "user": "mcnetbot",
@@ -12,12 +25,5 @@
   "slashCommands": {
     "clientId": "1202943920728969216",
     "guildId": "1202938978370584586"
-  },
-
-  "messages": {
-    "info": {
-      "messageId": "1223582034824532091",
-      "channelId": "1215306654174937098"
-    }
   }
 }

@@ -3,17 +3,24 @@ const { format } = require("date-fns");
 
 const {
   database: { dbname, user, pass, host, port },
+  web: {
+    oauth: { clientId, clientSecret, redirectUri },
+    webPort,
+  },
 } = require("../configs/config.json");
 
 const Command = require("./Command");
+const Web = require("./Web");
+const Event = require("./Event");
 
 const fs = require("node:fs");
 const path = require("node:path");
 
 const cliColor = require("cli-color");
-const Event = require("./Event");
 
 const mongoose = require("mongoose");
+
+const DiscordOAuth = require("discord-oauth2");
 
 class Client extends client {
   constructor() {
@@ -29,6 +36,14 @@ class Client extends client {
         GatewayIntentBits.GuildMessageReactions,
       ],
     });
+
+    this.oauth = new DiscordOAuth({
+      clientId,
+      clientSecret,
+      redirectUri,
+    });
+
+    this.web = new Web({ client: this, port: webPort });
 
     /**
      * @type {Collection<string, Command>}
@@ -66,7 +81,10 @@ class Client extends client {
   async run(token) {
     this.loadCommands();
     this.loadEvents();
+
     this.dbConnect();
+
+    this.web.start();
 
     this.login(token);
   }

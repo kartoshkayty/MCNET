@@ -2,6 +2,6 @@ const { token } = require("./configs/config.json");
 
 const Client = require("./classes/Client");
 
-const c = new Client();
+const client = new Client();
 
-c.run(token);
+client.run(token);

@@ -1,14 +1,12 @@
 const { Events, TextChannel, EmbedBuilder } = require("discord.js");
 
 const {
-  messages: {
-    info: { messageId, channelId },
-  },
   slashCommands: { guildId },
 } = require("../../configs/config.json");
 
 const Event = require("../../classes/Event");
 const Client = require("../../classes/Client");
+const info = require("../../models/info");
 
 module.exports = new Event({
   name: Events.ClientReady,
@@ -19,14 +17,17 @@ module.exports = new Event({
    */
   execute: (ready) => {
     setInterval(async () => {
+      const infoDB = await info.findOne();
+      if (!infoDB) return;
+
       const guild = ready.guilds.cache.get(guildId);
 
       /**
        * @type {TextChannel}
        */
-      const channel = guild.channels.cache.get(channelId);
+      const channel = guild.channels.cache.get(infoDB.channelId);
       const message = await channel.messages
-        .fetch(messageId)
+        .fetch(infoDB.messageId)
         .catch(() => undefined);
 
       if (!channel || !message) return;
