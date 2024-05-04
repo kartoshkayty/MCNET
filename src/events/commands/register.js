@@ -5,7 +5,7 @@ const {
   slashCommands: { clientId, guildId },
 } = require("../../configs/config.json");
 
-const Event = require("../../classes/Event");
+const Event = require("../../classes/base/Event");
 const Client = require("../../classes/Client");
 
 module.exports = new Event({
@@ -18,7 +18,7 @@ module.exports = new Event({
   execute: async (ready) => {
     const rest = new REST({ version: "10" }).setToken(token);
 
-    const commands = ready.commands.map((command) => command.cmd.toJSON());
+    const commands = ready.commandLoader.commands.map((command) => command.cmd.toJSON());
 
     try {
       const data = await rest.put(

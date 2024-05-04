@@ -1,6 +1,6 @@
 const { SlashCommandBuilder } = require("discord.js");
 
-const Command = require("../../classes/Command");
+const Command = require("../../classes/base/Command");
 
 module.exports = new Command({
     cmd: new SlashCommandBuilder().setName("ping").setDescription("Узнать статус бота"),

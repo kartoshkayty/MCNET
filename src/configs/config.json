@@ -3,14 +3,14 @@
 
   "web": {
     "webPort": 80,
-    "webLink": "https://ne-naebalovo.fun/",
+    "webLink": "https://app.minecis.net",
 
     "discordLink": "https://discord.gg/NXbBDzgmvN",
 
     "oauth": {
       "clientId": "1202943920728969216",
       "clientSecret": "OVMifxCVo-9s60hYMjXyM8o--DDpxNhf",
-      "redirectUri": "https://tochno.ne-naebalovo.fun/auth/login"
+      "redirectUri": "https://app.minecis.net/auth/login"
     }
   },
 

@@ -1,7 +1,7 @@
-const authRoute = require("../web/routes/authRoute");
-const notFoundRoute = require("../web/routes/notFoundRoute");
+const authRoute = require("../../web/routes/authRoute");
+const notFoundRoute = require("../../web/routes/notFoundRoute");
 
-const Client = require("./Client");
+const Client = require("../Client");
 
 const express = require("express");
 
@@ -21,15 +21,6 @@ class Web {
   }
 
   start() {
-    this.app.set("views", path.join(__dirname, "..", "web", "public", "pages"));
-    this.app.set("view engine", "ejs");
-    this.app.use(
-      "/cdn",
-      express.static(path.join(__dirname, "..", "web", "public", "cdn"))
-    );
-    this.app.use(
-      express.static(path.join(__dirname, "..", "web", "public", "assets"))
-    );
     this.app.use(express.json());
     this.app.use((req, res, next) => {
       req.client = this.client;

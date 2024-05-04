@@ -38,7 +38,7 @@ class AuthController {
       .tokenRequest({ code, grantType: "authorization_code" })
       .catch(() => undefined);
 
-    if (!userInfo) return res.redirect(discordLink);
+    if (!tokenRequest) return res.redirect(discordLink);
 
     const oauthUser = await req.client.oauth
       .getUser(tokenRequest.access_token)
@@ -105,11 +105,13 @@ class AuthController {
      * @typedef {{status: "success" | "fail", isp: string, org: string, proxy: boolean, hosting: boolean}} IOpt
      * @type {{data: IOpt}}
      */
-    const { data: ipData } = await axios.get(
-      `http://ip-api.com/json/${ip}?fields=status,message,isp,org,proxy,hosting`
-    );
+    const { data: ipData } = await axios
+      .get(
+        `http://ip-api.com/json/${ip}?fields=status,message,isp,org,proxy,hosting`
+      )
+      .catch(() => undefined);
 
-    if (ipData.status === "fail") {
+    if (!ipData || ipData.status === "fail") {
       res.redirect(discordLink);
 
       await memberGuild.send({ embeds: [embed2] }).catch(() => undefined);
@@ -130,7 +132,6 @@ class AuthController {
 
     res.redirect(discordLink);
 
-    userdb.ip = ip;
     userdb.status = "verified";
 
     await userdb.save();
