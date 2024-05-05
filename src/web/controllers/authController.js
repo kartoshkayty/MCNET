@@ -12,6 +12,7 @@ const {
 const { guestRole, memberRole } = require("../../configs/roles.json");
 
 const Client = require("../../classes/Client");
+const Alert = require("../../classes/base/Alert");
 
 class AuthController {
   /**
@@ -53,29 +54,19 @@ class AuthController {
 
     if (!memberGuild) return res.redirect(discordLink);
 
-    const embed = new EmbedBuilder()
-      .setAuthor({
-        name: "ОШИБКА",
-        iconURL:
-          "https://media.discordapp.net/attachments/1215307354028113920/1230526720449187920/Frame_731.png",
-      })
+    const embed = new Alert()
       .setTitle("Аккаунт не авторизирован")
       .setDescription(
         "К сожалению, что ваш аккаунт не прошел проверку нашей системой."
       )
-      .setColor("cc393b");
+      .setType("Error");
 
-    const embed2 = new EmbedBuilder()
-      .setAuthor({
-        name: "ОШИБКА",
-        iconURL:
-          "https://media.discordapp.net/attachments/1215307354028113920/1230526720449187920/Frame_731.png",
-      })
+    const embed2 = new Alert()
       .setTitle("Аккаунт не авторизирован")
       .setDescription(
         "Что-то пошло не так, попробуйте пройти авторизацию снова."
       )
-      .setColor("cc393b");
+      .setType("Error");
 
     if (oauthUser.id !== memberGuild.id) {
       res.redirect(discordLink);
@@ -140,17 +131,12 @@ class AuthController {
     await roles.remove(guestRole);
     await roles.add(memberRole);
 
-    const embed3 = new EmbedBuilder()
-      .setAuthor({
-        name: "УСПЕШНО",
-        iconURL:
-          "https://media.discordapp.net/attachments/1215307354028113920/1230531187303518338/Frame_733.png",
-      })
-      .setColor("6ec854")
+    const embed3 = new Alert()
       .setTitle("Аккаунт авторизирован")
       .setDescription(
         "Поздравляю! Теперь вы стали полноценным участником **Minecraft СНГ**."
-      );
+      )
+      .setType("Success");
 
     await memberGuild.send({ embeds: [embed3] }).catch(() => undefined);
   }
